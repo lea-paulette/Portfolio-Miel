@@ -605,3 +605,127 @@ img {
         height: 360px;          
     }
 }
+/* ==========================================
+   MASCOTTE ABEILLE : CÔTE À CÔTE & TAILLE MAÎTRISÉE
+   ========================================== */
+.main-header .brand-group {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;      /* Empêche l'abeille de passer en dessous */
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.main-header .logo {
+    display: flex;
+    align-items: center;
+    max-height: 44px;       /* Référence de hauteur du logo */
+    width: auto;
+}
+
+.main-header .logo img {
+    max-height: 44px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.main-header .mascot-bee {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transform-origin: center center;
+    will-change: transform;
+    animation: bee-volette 2.2s ease-in-out infinite;
+}
+
+.main-header .mascot-bee img {
+    width: auto;
+    height: 28px;           /* Plus petite ou égale au logo, jamais géante */
+    max-height: 100%;
+    max-width: 34px;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+}
+
+/* Voletement permanent sur place */
+@keyframes bee-volette {
+    0% {
+        transform: translate(0px, 0px) rotate(0deg);
+    }
+    25% {
+        transform: translate(2px, -4px) rotate(6deg);
+    }
+    50% {
+        transform: translate(0px, -1px) rotate(-2deg);
+    }
+    75% {
+        transform: translate(-2px, -4px) rotate(-6deg);
+    }
+    100% {
+        transform: translate(0px, 0px) rotate(0deg);
+    }
+}
+
+/* Agitation plus vive au survol */
+.main-header .brand-group:hover .mascot-bee,
+.main-header .mascot-bee:hover {
+    animation: bee-agitee 0.45s ease-in-out infinite;
+}
+
+@keyframes bee-agitee {
+    0% {
+        transform: translate(0px, 0px) rotate(0deg) scale(1.06);
+    }
+    25% {
+        transform: translate(3px, -5px) rotate(12deg) scale(1.08);
+    }
+    50% {
+        transform: translate(-2px, 2px) rotate(-10deg) scale(1.06);
+    }
+    75% {
+        transform: translate(-3px, -4px) rotate(10deg) scale(1.08);
+    }
+    100% {
+        transform: translate(0px, 0px) rotate(0deg) scale(1.06);
+    }
+}
+
+/* Maintien côte à côte et taille discrète sur mobile / tablette */
+@media (max-width: 768px) {
+    .main-header {
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .main-header .brand-group {
+        gap: 6px;
+    }
+
+    .main-header .logo,
+    .main-header .logo img {
+        max-height: 34px;
+    }
+
+    .main-header .mascot-bee img {
+        height: 22px;
+        max-width: 26px;
+    }
+
+    .main-header .nav-menu {
+        gap: 0.5rem;
+    }
+
+    .main-header .nav-link {
+        font-size: 0.85rem;
+    }
+
+    .main-header .btn {
+        padding: 0.45rem 0.75rem;
+        font-size: 0.85rem;
+    }
+}
